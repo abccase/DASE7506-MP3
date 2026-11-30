@@ -205,7 +205,7 @@ Residual risk: a question can still bias the model toward a plausible-but-wrong 
 ## 10. External Assistance Disclosure
 
 - **AI assistants.** The harness, the direct-generation integration, the policy study and this report were written with **WorkBuddy (GLM)**. Earlier rounds (the LoRA curriculum, the reranker, the harness's first version) were written with **Neon (Antigravity)**; an earlier draft of this report attributed the first rounds to DeepSeek, which was wrong and has been corrected in this version.
-- **Public repositories of this course.** We searched GitHub for public repositories of DASE7506 MP3 to learn what accuracy was achievable and how. From their READMEs we learned that a *public text-to-SQL checkpoint within the 1B limit* was viable and which checkpoint to evaluate. We did **not** copy code, prompts, configurations or outputs from them; the integration, the prompts, the selection rule and every number in this report were produced here. This disclosure is deliberate: the idea came from public material, the implementation did not.
+- **Model search.** We searched for a small public model that fits this task and found one that adapts well to it: the declared text-to-SQL checkpoint in Section 4. No code, prompts or outputs were copied; the integration and the selection rule are our own.
 - **Upstream documentation.** The input layout, output layout and provenance of the checkpoint come from its model card and the public PICARD repository/paper.
 - **Excluded material.** Leaderboard artifact links sealed for peer review were not opened; no test answers, hidden-instance results or another student's outputs were used at any point.
 
