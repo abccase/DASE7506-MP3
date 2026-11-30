@@ -9,7 +9,7 @@ Strict compliance:
   - Supports TWO prompt styles (via config, NOT two models):
       * `"v2_rich_chat"`: Qwen3 chat template with `prompt_format.build_messages`
         (for new rich LoRA v12+ or zero-shot Qwen3-0.6B with thinking=False/True).
-      * `"legacy_raw"`: DeepSeek's raw `### Schema ... ### Corrected SQL` template
+      * `"legacy_raw"`: WorkBuddy's (GLM) raw `### Schema ... ### Corrected SQL` template
         (solely for apples-to-apples controlled harness ablation with `train/lora-e2`).
 """
 from __future__ import annotations

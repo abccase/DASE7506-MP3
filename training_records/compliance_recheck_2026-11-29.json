@@ -1,0 +1,163 @@
+{
+ "date": "2026-11-29",
+ "commit_under_check": "3166364",
+ "summary": {
+  "PASS": 22,
+  "UNVERIFIABLE": 1
+ },
+ "overall": "PASS",
+ "checks": [
+  {
+   "rule": "Official package integrity (python -m mp3_sql.check_data)",
+   "status": "PASS",
+   "evidence": [
+    "Public data OK; all three evaluation cases per test task are available."
+   ]
+  },
+  {
+   "rule": "Official score replay on outputs/test.json",
+   "status": "PASS",
+   "evidence": {
+    "submitted": "190/240",
+    "replay": "190/240",
+    "identical_fields": true
+   }
+  },
+  {
+   "rule": "Declared accuracy equals 100 * correct / n",
+   "status": "PASS",
+   "evidence": "79.16667 = 100 * 190 / 240"
+  },
+  {
+   "rule": "Scoring time <= 180 s (recorded in the submitted score file)",
+   "status": "PASS",
+   "evidence": "42.5 s"
+  },
+  {
+   "rule": "Charged tool calls <= 8 on every task",
+   "status": "PASS",
+   "evidence": {
+    "violations": 0,
+    "max_charged": 8
+   }
+  },
+  {
+   "rule": "Exact original draft is checked first",
+   "status": "PASS",
+   "evidence": "0 violations"
+  },
+  {
+   "rule": "Draft is checked before repair_hint",
+   "status": "PASS",
+   "evidence": "0 violations"
+  },
+  {
+   "rule": "No identical tool action is repeated",
+   "status": "PASS",
+   "evidence": "0 violations"
+  },
+  {
+   "rule": "Exactly one submit per task, equal to the recorded final SQL",
+   "status": "PASS",
+   "evidence": {
+    "multi": 0,
+    "mismatch": 0
+   }
+  },
+  {
+   "rule": "Prediction time <= 120 min (recorded in the submitted predictions file)",
+   "status": "PASS",
+   "evidence": "2471.3 s (41.2 min)"
+  },
+  {
+   "rule": "At most 6 live-LLM completions per task (usage log)",
+   "status": "PASS",
+   "evidence": {
+    "completions": 170,
+    "tasks": 79,
+    "max_per_task": 5
+   }
+  },
+  {
+   "rule": "At most 2048 new tokens per completion (usage log)",
+   "status": "PASS",
+   "evidence": {
+    "max": 187,
+    "mean": 39.79
+   }
+  },
+  {
+   "rule": "Exactly one live model is used",
+   "status": "PASS",
+   "evidence": [
+    "Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca"
+   ]
+  },
+  {
+   "rule": "Base + adapter actual parameters <= 1,000,000,000",
+   "status": "PASS",
+   "evidence": {
+    "base": 751632384,
+    "adapter": 20185088,
+    "total": 771817472
+   }
+  },
+  {
+   "rule": "Adapter tensors are LoRA A/B matrices only (no embeddings, lm_head, bias, modules_to_save)",
+   "status": "PASS",
+   "evidence": {
+    "tensors": 392,
+    "non_lora": []
+   }
+  },
+  {
+   "rule": "Adapter export is exactly the two adapter files and <= 512 MiB",
+   "status": "PASS",
+   "evidence": {
+    "files": [
+     "adapter_config.json",
+     "adapter_model.safetensors"
+    ],
+    "MiB": 77.05
+   }
+  },
+  {
+   "rule": "Source export <= 16 MiB",
+   "status": "PASS",
+   "evidence": {
+    "files": 12,
+    "MiB": 0.648
+   }
+  },
+  {
+   "rule": "Source export contains report.pdf identical to the repository report.pdf",
+   "status": "PASS",
+   "evidence": "byte-for-byte comparison"
+  },
+  {
+   "rule": "No task ids inside the source export or training records",
+   "status": "PASS",
+   "evidence": "0 occurrences"
+  },
+  {
+   "rule": "Exported code never reads grading reference files",
+   "status": "PASS",
+   "evidence": "0 references"
+  },
+  {
+   "rule": "report.md quotes no test task id",
+   "status": "PASS",
+   "evidence": "0 test ids"
+  },
+  {
+   "rule": "No-LLM harness re-run on test reproduces the reported 178/240",
+   "status": "PASS",
+   "evidence": "178/240"
+  },
+  {
+   "rule": "Peak resident RAM <= 16 GiB of the original run",
+   "status": "UNVERIFIABLE",
+   "evidence": "leaves no trace in the repository; report states 5.01 GiB"
+  }
+ ]
+}

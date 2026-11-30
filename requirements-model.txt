@@ -1,6 +1,10 @@
+# Submitted route (direct generation with the declared checkpoint):
 torch==2.7.1
 transformers==4.53.2
-peft==0.17.1
-accelerate==1.10.1
 safetensors==0.8.0
 huggingface-hub==0.36.2
+# Only for the LoRA ablation route (config_lora.json), not used by the submitted configuration:
+peft==0.17.1
+accelerate==1.10.1
+# PDF regeneration of report.md (optional tooling):
+markdown==3.11.4

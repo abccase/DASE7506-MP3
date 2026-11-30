@@ -3,14 +3,56 @@
 Maintained independently by `verifier` in `training_records/`.
 All design, model, LoRA, and harness ablations were driven strictly by **`train` (480) + `validation` (120)**; official **`test` (240)** reproductions ran ONLY on approved frozen milestones (`v13`, `v14`).
 
+> **Round 3 (2026-11-30) replaced the submission route.** The submitted system now uses one declared
+> public checkpoint (`tscholak/2jrayxos`, T5-large, 783,096,832 parameters, unchanged, no adapter) to
+> propose SQL, and this harness to verify and repair it. Sections 1–5 below describe the earlier
+> `Qwen/Qwen3-0.6B` + LoRA submission and are kept unchanged as history and as an ablation; the
+> Round-3 records follow here.
+
+## Round 3 — Direct generation with a declared public checkpoint (2026-11-30)
+
+All fits use `train` (480); designs are selected on `validation` (120); `test` (240) is reported.
+Reproduce with `training_records/direct/direct_study.py` and the commands in the README.
+
+| Run | Proposer / rule | Validation | Test | Tools (mean/max) | Time | Note |
+|---|---|---:|---:|---:|---:|---|
+| `R3-A0` | none (harness only, `config_nomodel.json`) | 103/120 (85.83%) | 178/240 (74.17%) | 4.38 / 8 | 54 s (4 workers) | no model at all |
+| `R3-B0` | T5-large, rank-0 beam, no harness | 108/120 (90.00%) | 160/240 (66.67%) | 0.00 / 0 | — | raw zero-shot |
+| `R3-B1` | T5-large, best of 3 beams, no harness | 111/120 (92.50%) | 174/240 (72.50%) | 0.00 / 0 | — | beam budget alone |
+| `R3-C0` | one greedy beam + harness (`config_direct_lean.json`) | 103/120 (85.83%) | 178/240 (74.17%) | 4.4 / 8 | — | greedy ≠ first of three |
+| `R3-C1` | 3 beams, harness-first fallback (`config_direct_fallback.json`) | 110/120 (sim.) | not run | — | — | rule rejected on validation |
+| `R3-C2` | 3 beams, model-first, risk gate 0.1 (`config_direct_gated.json`) | 116/120 | not run | — | — | rule rejected on validation |
+| **`R3-C3`** | **3 beams, model-first (`config.json`)** | **118/120 (98.33%)** | **201/240** | **5.90 / 8** | **37.1 min** | **submitted** |
+| `R3-D0` | Qwen3-0.6B LoRA `v13_r32` + harness (`config_lora.json`) | 111/120 (92.50%) | 190/240 (79.17%) | 4.63 / 8 | 41.2 min | previous submission |
+
+Selection facts recorded at the time (from `training_records/direct/policy_tables.json`):
+inside the group where both sides pass the public example, the model's SQL is right on the hidden
+instances 37 times against 3 for the harness on `train` (8 against 1 on `validation`), and no risk,
+origin or row-count slice isolates the exceptions — so the risk-gated rules lost on both splits
+(`train` 449/442, `validation` 114/111) and the plain model-first rule was selected.
+
+Two defects found and fixed on 11-30 while reviewing recorded traces:
+- the fallback pool could prefer an own candidate that *errors* over a model beam that executes
+  (fixed: own candidates first, but only among those that execute);
+- the earlier ad-hoc policy script compared public fingerprints truncated to eight rows, which
+  inflated "nothing passes" counts; the committed `direct_study.py` re-executes the full result and
+  produces the numbers above.
+
+Artifacts: `outputs/test.json` / `outputs/test-score.json` / `outputs/test-llm.jsonl` (submitted run,
+4 CPU threads, no GPU), `outputs/validation.*`, `outputs/ablations/no-model-*`,
+`outputs/ablations/lora-v13/*` (previous submission), `training_records/direct/*` (bench records and
+rule tables), `training_records/compliance_recheck_2026-11-30.json`.
+
+---
+
 ## Promoted Final Submission Artifacts
-- **Final Source Export (11 files, `0.176 MiB` ≤ `16 MiB`):** [`submission/`](submission/) *(old baseline preserved in [`submission_v7_backup/`](submission_v7_backup); Round 1 archive preserved in [`submission_v13/`](submission_v13))*
+- **Final Source Export (11 files, `0.176 MiB` ≤ `16 MiB`):** [`submission/`](submission/) *(the earlier `v7` baseline and the Round 1 `submission_v13` build are not part of this repository)*
 - **Final Clean 2-File LoRA Adapter (`77.05 MiB` ≤ `512 MiB`):** [`adapter/`](adapter/) (`adapter_config.json` + `adapter_model.safetensors`, `Qwen/Qwen3-0.6B` rev `c1899de289a04d12100db370d81485cdf75e47ca`, strictly LoRA A/B keys only)
-- **Official Final Test Outputs (`190/240 = 79.17%`, `31/31 PASS`, `0 WARN`, `0 FAIL`):**
-  - Predictions: [`outputs/test.json`](outputs/test.json) *(copy of `test-v14.json`)*
-  - Official Score JSON: [`outputs/test-score.json`](outputs/test-score.json) *(copy of `test-v14-score.json`)*
-  - Complete LLM Usage Log: [`outputs/test-llm.jsonl`](outputs/test-llm.jsonl) *(copy of `test-v14-llm.jsonl`)*
-  - Compliance Audits: [`test_v14_compliance.json`](training_records/test_v14_compliance.json), [`final_submission_compliance.json`](training_records/final_submission_compliance.json), [`test_v14_audit.json`](training_records/test_v14_audit.json)
+- **Official Final Test Outputs (`190/240 = 79.17%`; score replayed and rules re-checked on 2026-11-29, see Section 5):**
+  - Predictions: [`outputs/test.json`](outputs/test.json)
+  - Official Score JSON: [`outputs/test-score.json`](outputs/test-score.json)
+  - Complete LLM Usage Log: [`outputs/test-llm.jsonl`](outputs/test-llm.jsonl)
+  - Compliance re-check (2026-11-29): [`compliance_recheck_2026-11-29.json`](training_records/compliance_recheck_2026-11-29.json), written by [`recheck_compliance.py`](training_records/recheck_compliance.py) from the files kept in this repository. The audit files of the 11-22 run (`test_v14_compliance.json`, `final_submission_compliance.json`, `test_v14_audit.json`) were never committed and are no longer available.
 
 ---
 
@@ -85,6 +127,8 @@ python -m mp3_sql.score \
 ---
 
 ## 5. Final Compliance Sign-Off (`OVERALL=PASS`: `31/31 PASS`, `0 WARN`, `0 FAIL`)
+
+*Note (2026-11-29): the checklist below is the 11-22 sign-off, recorded here as written; the audit files it came from were not committed. Every item that can be re-checked from the repository was re-checked independently on 2026-11-29: 22 PASS, 0 FAIL, 1 UNVERIFIABLE (peak RAM leaves no trace in the repository). See [`compliance_recheck_2026-11-29.json`](training_records/compliance_recheck_2026-11-29.json).*
 
 - [x] **Official package integrity:** All 21 official `mp3_sql` code/data files match `PACKAGE_MANIFEST.json`.
 - [x] **Official replay & 3-instance grading:** `validation` (`111/120 = 92.50%`) and `test` (`190/240 = 79.17%`) independently replayed with exact SHA-256 & 3-instance parity.

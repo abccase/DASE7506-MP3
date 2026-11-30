@@ -1,0 +1,76 @@
+{
+ "train": {
+  "n": 480,
+  "situations": {
+   "both pass": {
+    "tasks": 407,
+    "harness right": 366,
+    "model right": 400
+   },
+   "only harness passes": {
+    "tasks": 18,
+    "harness right": 15,
+    "model right": 0
+   },
+   "only model passes": {
+    "tasks": 51,
+    "harness right": 0,
+    "model right": 51
+   },
+   "neither passes": {
+    "tasks": 4,
+    "harness right": 0,
+    "model right": 0
+   }
+  },
+  "rules": {
+   "harness answer only": 381,
+   "model: best passing beam, else harness": 466,
+   "model only as fallback (harness failed public)": 432,
+   "model first unless harness passes with risk < 0.1": 449,
+   "model first unless harness passes with risk < 0.2": 446,
+   "model first unless harness passes with risk < 0.3": 442,
+   "model first unless harness passes with risk < 0.4": 439,
+   "model first unless harness passes with risk < 0.5": 435,
+   "model first when >= 2 passing beams agree or harness failed": 443,
+   "model first when >= 3 passing beams agree or harness failed": 433
+  }
+ },
+ "validation": {
+  "n": 120,
+  "situations": {
+   "both pass": {
+    "tasks": 104,
+    "harness right": 96,
+    "model right": 103
+   },
+   "only harness passes": {
+    "tasks": 8,
+    "harness right": 7,
+    "model right": 0
+   },
+   "only model passes": {
+    "tasks": 7,
+    "harness right": 0,
+    "model right": 7
+   },
+   "neither passes": {
+    "tasks": 1,
+    "harness right": 0,
+    "model right": 0
+   }
+  },
+  "rules": {
+   "harness answer only": 103,
+   "model: best passing beam, else harness": 117,
+   "model only as fallback (harness failed public)": 110,
+   "model first unless harness passes with risk < 0.1": 114,
+   "model first unless harness passes with risk < 0.2": 112,
+   "model first unless harness passes with risk < 0.3": 111,
+   "model first unless harness passes with risk < 0.4": 111,
+   "model first unless harness passes with risk < 0.5": 110,
+   "model first when >= 2 passing beams agree or harness failed": 113,
+   "model first when >= 3 passing beams agree or harness failed": 110
+  }
+ }
+}

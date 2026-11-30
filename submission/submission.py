@@ -15,6 +15,13 @@ Round 2 Capabilities:
      - Pass 2 True 1x-prefill KV-cache-shared diverse Best-of-N (`n<=4`, `<=6` total
        completions/task) on Public-Fail tasks (SQL error, wrong result, or duplicate),
        ranked by self-consistency AST votes + schema/column alignment.
+  7. Direct text-to-SQL from one declared public checkpoint (`sql_model.py`):
+     - One beam-search call per task (3 completed sequences = 3 of the 6 allowed completions),
+       documented input layout, local safetensors-only loading, no adapter and no training.
+     - Each returned beam is polished locally and verified with `check`; a beam that passes the
+       public example becomes the candidate the false-positive firewall then audits and repairs.
+     - The rule choosing between the model's candidates and our own was fitted on `train` and
+       selected on `validation` (`direct_policy`); the LoRA route above stays available but off.
      - Broader calibrated `fp_audit` coverage on `ex_rows == 0` & risky `ex_rows == 1`,
        with `Bo3` diversity escalation when greedy rubber-stamps a `hard_flag` defect
        and `Bo2` self-consistency guard on soft rewrites to prevent regressions.
@@ -35,6 +42,7 @@ import sqlglot
 from sqlglot import exp
 
 import llm_runner
+import sql_model
 from db_probe import (
     build_probe_query,
     parse_probe_result,
@@ -85,6 +93,12 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "fp_hard_flag_escalate_bon": 3,
     "fp_soft_sc_guard": True,
     "enable_schema_anchor": True,
+    "use_direct": False,                # direct text-to-SQL with the declared public checkpoint
+    "direct_beams": 3,                  # beams from the one generation call, each logged as a completion
+    "direct_checks": 2,                 # distinct model candidates verified with `check`
+    "direct_max_new_tokens": 256,
+    "direct_policy": "prefer",          # "prefer": model candidate first | "fallback": only when no own candidate passes
+    "direct_harness_safe_risk": -1.0,   # >= 0: keep the harness answer while its firewall risk stays below this
     "use_llm": True,
     "llm_require_adapter": True,
     "llm_prompt_style": "v2_rich_chat",  # "v2_rich_chat" | "legacy_raw"
@@ -155,6 +169,8 @@ class HarnessAgent:
         self.anchor_done: bool = False
         self.last_llm_cand: dict[str, Any] | None = None
         self.unverified_llm_attempt: dict[str, Any] | None = None
+        self.direct_done: bool = False
+        self.lineage_direct: bool = False
 
     # ---------- Public interface ----------
 
@@ -178,6 +194,7 @@ class HarnessAgent:
             self.ex_cols = list(self.example.get("columns") or [])
             self.ex_rc = int(self.example.get("row_count") or 0)
             llm_runner.reset_task_budget(self.task_id)
+            sql_model.reset_task_budget(self.task_id)
 
         history = observation.get("history") or []
         if not history or not self.last_action_meta:
@@ -295,20 +312,41 @@ class HarnessAgent:
         # Step 3: For high-FP-risk tasks (ex_rows == 0) fetch schema EARLY so we can
         # audit FK joins and pre-prune wrong-col-count hints before burning check calls!
         if (
-            self.cfg["enable_fp_firewall"]
-            and self.ex_rc == 0
-            and self.schema_list is None
+            self.schema_list is None
             and remaining >= 2
+            and ((self.cfg["enable_fp_firewall"] and self.ex_rc == 0) or self._direct_ready())
         ):
             return self._action_tool({"tool": "schema"}, kind="schema")
 
-        # Step 4: Queue unique hints if not yet queued.
-        if not self.hints_queued:
+        # Step 3b: Direct text-to-SQL from the declared public model (one generation call).
+        if self.cfg["use_direct"] and not self.direct_done and self._direct_ready() and remaining >= 1:
+            self._queue_direct(remaining)
+
+        # Step 4: Queue unique hints if not yet queued. When the model's candidate takes strict
+        # precedence, hints wait until none of the model's beams passes the public example.
+        hints_wait = False
+        if self._direct_strict():
+            hints_wait = (
+                any(src.startswith("direct") for src, _, _ in self.pending_checks)
+                or self._direct_passed()
+                or (not self.direct_done and self._direct_ready())
+            )
+        if not self.hints_queued and not hints_wait:
             self.hints_queued = True
             self._queue_hints(remaining)
 
         # Step 5: Drain pending checks (hints / deterministic repairs / LLM candidates)
-        while self.pending_checks and remaining >= 1:
+        while True:
+            if (
+                not self.hints_queued
+                and self._direct_strict()
+                and self.direct_done
+                and not any(src.startswith("direct") for src, _, _ in self.pending_checks)
+            ):
+                self.hints_queued = True
+                self._queue_hints(remaining)
+            if not (self.pending_checks and remaining >= 1):
+                break
             if self._can_fast_stop():
                 return self._submit_best()
             is_spec_var = self.pending_checks[0][0].startswith("var_")
@@ -328,7 +366,8 @@ class HarnessAgent:
             return self._action_check(src, sql, bonus=bonus)
 
         # Step 6: Evaluate current state — do we already have a public-passing candidate?
-        passing = [c for c in self.candidates if c["matches"]]
+        # The pool follows the selection rule between the model's candidates and our own.
+        passing = self._passing_pool()
 
         if passing:
             # --- FALSE-POSITIVE FIREWALL PATH ---
@@ -349,6 +388,7 @@ class HarnessAgent:
                 return self._action_tool({"tool": "schema"}, kind="schema")
 
             best = self.reranker.pick_best_passing(passing)
+            self.lineage_direct = best["source"].startswith("direct")
             best_feats = best["features"]
             best_risk = self.reranker.fp_risk(best_feats)
             hard_flag = self.reranker.has_hard_red_flag(best_feats)
@@ -893,6 +933,12 @@ class HarnessAgent:
                 break
 
     def _can_fast_stop(self) -> bool:
+        # The model's candidates are verified before anything may stop the episode early.
+        if self.cfg["use_direct"] and (
+            (self._direct_ready() and not self.direct_done)
+            or any(src.startswith("direct") for src, _, _ in self.pending_checks)
+        ):
+            return False
         passing = [c for c in self.candidates if c["matches"]]
         if not passing:
             return False
@@ -1056,9 +1102,77 @@ class HarnessAgent:
             enable_thinking=bool(self.cfg.get("llm_enable_thinking", False)),
         )
 
+    # ---------- Direct text-to-SQL candidates ----------
+
+    def _direct_ready(self) -> bool:
+        return (
+            bool(self.cfg["use_direct"])
+            and sql_model.available()
+            and sql_model.remaining_completions(self.task_id) > 0
+        )
+
+    def _direct_strict(self) -> bool:
+        """The model's candidate decides whenever one passes; own hints then stay unchecked."""
+        return (
+            bool(self.cfg["use_direct"])
+            and self.cfg["direct_policy"] != "fallback"
+            and float(self.cfg["direct_harness_safe_risk"]) < 0
+        )
+
+    def _direct_passed(self) -> bool:
+        return any(c["matches"] and c["source"].startswith("direct") for c in self.candidates)
+
+    def _queue_direct(self, remaining: int) -> None:
+        """One generation call; each new, valid beam is verified with `check` before own hints."""
+        self.direct_done = True
+        if self.schema_list is None or remaining < 1:
+            return
+        try:
+            candidates = sql_model.generate(
+                self.task_id, self.question, self.schema_list,
+                int(self.cfg["direct_beams"]), int(self.cfg["direct_max_new_tokens"]))
+        except Exception:
+            return
+        ready: list[tuple[str, str, float]] = []
+        queued = {sql for _, sql, _ in self.pending_checks}
+        for rank, cand in enumerate(candidates):
+            sql, valid = self._polish_candidate_locally(cand["sql"]) if cand["sql"] else ("", False)
+            if not valid or not _parses(sql) or sql in self.checked_sqls or sql in queued:
+                continue
+            ready.append((f"direct_{rank}", sql, 0.0))
+            queued.add(sql)
+            if len(ready) >= int(self.cfg["direct_checks"]):
+                break
+        if not ready:
+            return
+        if self.cfg["direct_policy"] == "fallback":
+            self.pending_checks.extend(ready)
+        else:
+            self.pending_checks[:0] = ready
+
+    def _passing_pool(self) -> list[dict[str, Any]]:
+        """Public-passing candidates the selection rule may choose from."""
+        passing = [c for c in self.candidates if c["matches"]]
+        if not passing or not self.cfg["use_direct"]:
+            return passing
+        line = [c for c in passing if c["source"].startswith("direct")]
+        own = [c for c in passing if not c["source"].startswith("direct")]
+        if not line or not own:
+            return line or own
+        if self.cfg["direct_policy"] == "fallback":
+            return own
+        threshold = float(self.cfg["direct_harness_safe_risk"])
+        if threshold >= 0:
+            own_best = self.reranker.pick_best_passing(own)
+            if self.reranker.fp_risk(own_best["features"]) < threshold:
+                return own
+        return line
+
     # ---------- Tool action helpers ----------
 
     def _action_check(self, source: str, sql: str, bonus: float = 0.0) -> dict[str, Any]:
+        if self.lineage_direct and not source.startswith("direct"):
+            source = "direct_" + source  # a repair derived from the model's candidate
         action = {"tool": "check", "sql": sql}
         ident = json.dumps(action, sort_keys=True)
         if ident in self.used_actions:
@@ -1079,12 +1193,23 @@ class HarnessAgent:
         return action
 
     def _submit_best(self) -> dict[str, Any]:
-        passing = [c for c in self.candidates if c["matches"]]
+        passing = self._passing_pool()
         if passing:
             best = self.reranker.pick_best_passing(passing)
             return {"tool": "submit", "sql": best["sql"]}
         if self.candidates:
-            best = self.reranker.pick_best_fallback(self.candidates, self.example)
+            pool = self.candidates
+            if self.cfg["use_direct"]:
+                # Nothing passes the public example. Keep the harness's own candidates first, but
+                # only among those that actually execute: a query that errors cannot be right, and
+                # the model's beams are valid fallbacks when every own candidate errored.
+                own_ok = [c for c in self.candidates
+                          if not c["source"].startswith("direct") and c["ok"]]
+                if own_ok:
+                    pool = own_ok
+                else:
+                    pool = [c for c in self.candidates if c["ok"]] or self.candidates
+            best = self.reranker.pick_best_fallback(pool, self.example)
             return {"tool": "submit", "sql": best["sql"]}
         return {"tool": "submit", "sql": self.draft or "SELECT 1"}
 

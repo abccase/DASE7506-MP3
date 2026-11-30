@@ -1,7 +1,11 @@
 MP3_SQL_student_package/
 models/
 adapter/
+exp_r3/
 __pycache__/
 *.py[cod]
 *.zip
 .venv/
+.workbuddy/
+training_records/_pdf_work/
+dist/

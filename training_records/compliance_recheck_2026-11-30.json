@@ -1,0 +1,210 @@
+{
+ "date": "2026-11-30",
+ "declared": {
+  "model_id": "tscholak/2jrayxos",
+  "revision": "a79dc1cdb45dc418d04529fbe5c5a49b80c9158f",
+  "parameters": 783096832,
+  "weight_sha256": "90f9de5bfde387a681e72d86f0613f486c1061be448718172be620b9f7feccb0",
+  "test_correct": null,
+  "validation_correct": null
+ },
+ "summary": {
+  "PASS": 29,
+  "UNVERIFIABLE": 2
+ },
+ "overall": "PASS",
+ "checks": [
+  {
+   "rule": "Official package integrity (python -m mp3_sql.check_data)",
+   "status": "PASS",
+   "evidence": [
+    "Public data OK; all three evaluation cases per test task are available."
+   ]
+  },
+  {
+   "rule": "Official score replay on outputs/test.json",
+   "status": "PASS",
+   "evidence": {
+    "submitted": "201/240",
+    "replay": "201/240",
+    "identical_fields": true
+   }
+  },
+  {
+   "rule": "Declared accuracy equals 100 * correct / n",
+   "status": "PASS",
+   "evidence": "83.75000 = 100 * 201 / 240"
+  },
+  {
+   "rule": "Scoring time <= 180 s (recorded in the submitted score file)",
+   "status": "PASS",
+   "evidence": "84.8 s"
+  },
+  {
+   "rule": "Charged tool calls <= 8 on every task",
+   "status": "PASS",
+   "evidence": {
+    "violations": 0,
+    "max_charged": 8
+   }
+  },
+  {
+   "rule": "Exact original draft is checked first",
+   "status": "PASS",
+   "evidence": "0 violations"
+  },
+  {
+   "rule": "Draft is checked before repair_hint",
+   "status": "PASS",
+   "evidence": "0 violations"
+  },
+  {
+   "rule": "No identical tool action is repeated",
+   "status": "PASS",
+   "evidence": "0 violations"
+  },
+  {
+   "rule": "Exactly one submit per task, equal to the recorded final SQL",
+   "status": "PASS",
+   "evidence": {
+    "multi": 0,
+    "mismatch": 0
+   }
+  },
+  {
+   "rule": "Prediction time <= 120 min (recorded in the submitted predictions file)",
+   "status": "PASS",
+   "evidence": "2226.3 s (37.1 min)"
+  },
+  {
+   "rule": "At most 6 model completions per task (usage log)",
+   "status": "PASS",
+   "evidence": {
+    "completions": 720,
+    "tasks": 240,
+    "max_per_task": 3
+   }
+  },
+  {
+   "rule": "At most 2048 new tokens per completion (usage log)",
+   "status": "PASS",
+   "evidence": {
+    "max": 167,
+    "mean": 37.98
+   }
+  },
+  {
+   "rule": "Exactly one declared public model is used, at the declared revision",
+   "status": "PASS",
+   "evidence": [
+    "tscholak/2jrayxos@a79dc1cdb45dc418d04529fbe5c5a49b80c9158f"
+   ]
+  },
+  {
+   "rule": "No adapter is loaded on this route (usage log records no adapter id)",
+   "status": "PASS",
+   "evidence": [
+    "None"
+   ]
+  },
+  {
+   "rule": "Usage log records only the direct-generation mode",
+   "status": "PASS",
+   "evidence": [
+    "direct"
+   ]
+  },
+  {
+   "rule": "Declared checkpoint actual parameters <= 1,000,000,000 (embeddings counted)",
+   "status": "PASS",
+   "evidence": {
+    "parameters": 783096832,
+    "tensors": 558
+   }
+  },
+  {
+   "rule": "Parameter count equals the value declared in the report and the submission form",
+   "status": "PASS",
+   "evidence": "783096832 == 783096832"
+  },
+  {
+   "rule": "Weight file matches the declared sha256",
+   "status": "PASS",
+   "evidence": {
+    "bytes": 3132455816,
+    "sha256": "90f9de5bfde387a681e72d86f0613f486c1061be448718172be620b9f7feccb0"
+   }
+  },
+  {
+   "rule": "Loading is local, safetensors-only, with trust_remote_code=False",
+   "status": "PASS",
+   "evidence": "submission/sql_model.py"
+  },
+  {
+   "rule": "The loader declares the same immutable revision as this check",
+   "status": "PASS",
+   "evidence": "a79dc1cdb45dc418d04529fbe5c5a49b80c9158f"
+  },
+  {
+   "rule": "No second model or adapter is loaded on the direct route",
+   "status": "PASS",
+   "evidence": "submission/sql_model.py has no adapter loading"
+  },
+  {
+   "rule": "Source export <= 16 MiB",
+   "status": "PASS",
+   "evidence": {
+    "files": 18,
+    "MiB": 0.501
+   }
+  },
+  {
+   "rule": "Source export contains report.pdf identical to the repository report.pdf",
+   "status": "PASS",
+   "evidence": "byte-for-byte comparison"
+  },
+  {
+   "rule": "No test task id inside the source export or training records",
+   "status": "PASS",
+   "evidence": "0 occurrences"
+  },
+  {
+   "rule": "Agent code never reads grading reference files",
+   "status": "PASS",
+   "evidence": "0 references"
+  },
+  {
+   "rule": "No code names the test fingerprint file",
+   "status": "PASS",
+   "evidence": "0 references"
+  },
+  {
+   "rule": "Study scripts that score a split may read that split's references (disclosed, never imported by the agent)",
+   "status": "PASS",
+   "evidence": [
+    "training_records\\recheck_compliance.py",
+    "training_records\\direct\\direct_study.py"
+   ]
+  },
+  {
+   "rule": "report.md quotes no test task id",
+   "status": "PASS",
+   "evidence": "0 test ids"
+  },
+  {
+   "rule": "No-model harness on test reproduces the reported 178/240",
+   "status": "PASS",
+   "evidence": "178/240"
+  },
+  {
+   "rule": "Peak resident RAM of the CPU run <= 16 GiB",
+   "status": "UNVERIFIABLE",
+   "evidence": "sampled by an external monitor during the run; the repository keeps no memory trace"
+  },
+  {
+   "rule": "Validation score of the submitted configuration",
+   "status": "UNVERIFIABLE",
+   "evidence": "re-run from the documented command; not a repository artifact by itself"
+  }
+ ]
+}

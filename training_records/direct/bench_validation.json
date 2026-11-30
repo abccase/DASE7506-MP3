@@ -1,0 +1,3246 @@
+{
+ "split": "validation",
+ "beams": 3,
+ "records": [
+  {
+   "id": "validation-3c4d5ecbd3a4ffc8",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select headquarters from company group by headquarters having count(*) >= 2;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select headquarters from company group by headquarters having count ( * ) > = 2;",
+     "score": -0.5272,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select headquarters from company group by headquarters having count() >= 2;",
+     "score": -0.9487,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-a402046f584d4813",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select age from student where lname = \"Linda\" and fname = \"Smith\";",
+     "score": -0.0043,
+     "passes_public": true,
+     "correct": false
+    },
+    {
+     "rank": 1,
+     "sql": "select age from student where lname = \"Linda\" and fname = \"Smith\";",
+     "score": -0.0949,
+     "passes_public": true,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select age from student where fname = \"Linda\" and lname = \"Smith\";",
+     "score": -0.1425,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-8be8e9f30c5ed3cc",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select max(silver), min(silver) from club_rank;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select max ( silver ), min ( silver ) from club_rank;",
+     "score": -0.5497,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select maximum(silver), min(silver) from club_rank;",
+     "score": -0.7905,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-bb46eb4c224f4193",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select organization_name from organizations order by date_formed asc;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select organization_name from organizations order by date_formed desc;",
+     "score": -0.8655,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -8.9625,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-fff3bd324494b9bb",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select avg(speed) from roller_coaster;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select avg ( speed ) from roller_coaster;",
+     "score": -0.4239,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select avg(speed) from roller_coaster;",
+     "score": -0.7062,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-cf4f7eb157c5f56f",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select name from artwork order by name asc;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select title from artwork order by name asc;",
+     "score": -1.0689,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -1.1866,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-6d8add77db18ef60",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select name from program order by launch desc limit 1;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "",
+     "score": -1.106,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select name from program order by launch desc limit 1;",
+     "score": -1.2153,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-83b76ccf03ae3d7a",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select count(*) from customers;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "",
+     "score": -9.779,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -13.6996,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-1e5f20eb954308a2",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select name, open_date, organized_by from church;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "",
+     "score": -0.983,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select name;",
+     "score": -2.7248,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-60551b2217de7d97",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select category, count(*) from book_club group by category;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select genre, count(*) from book_club group by genre;",
+     "score": -0.7432,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select group by category;",
+     "score": -1.7072,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-52bfe326b751abaf",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select transaction_type, sum(transaction_amount) from financial_transactions group by transaction_type;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select transaction_type, sum ( transaction_amount ) from financial_transactions group by transaction_type;",
+     "score": -0.3834,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select transaction_type, sum(transaction_amount) from financial_transactions groups by transaction_type;",
+     "score": -0.4785,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-9a3d5d1c1dfe328b",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t1.source_system_code, t1.master_customer_id, t2.council_tax_id from cmi_cross_references as t1 join parking_fines as t2 on t1.cmi_cross_ref_id = t2.cmi_cross_ref_id;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t1.cmi_cross_references, t1.master_customer_id, t2.council_tax_id from cmi_cross_references as t1 join parking_fines as t2 on t1.cmi_cross_ref_id = t2.cmi_cross_ref_id;",
+     "score": -0.1125,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select t1.source_system_code, t1.master_customer_id, count ( * ) from cmi_cross_references as t1 join parking_fines as t2 on t1.cmi_cross_ref_id = t2.cmi_cross_ref_id;",
+     "score": -0.118,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-fa96b1ccd568803a",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t1.good_or_bad_customer from customers as t1 join discount_coupons as t2 on t1.coupon_id = t2.coupon_id where t2.coupon_amount = 500;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t1.good_or_bad_customer from customers as t1 join coupon_coupons as t2 on t1.coupon_id = t2.coupon_id where t2.coupon_amount = 500;",
+     "score": -0.1683,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select t1.good_or_bad_customer from customers as t1 join discount_coupons as t2 on t1.coupon_id = t2.coupon_id having t2.coupon_amount = 500;",
+     "score": -0.2056,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-536cac19f45fc4fc",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select distinct t1.type from mill as t1 join architect as t2 on t1.architect_id = t2.id where t2.nationality = 'American' or t2.nationality = 'Canadian';",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select distinct t1.type from mill as t1 join architect as t2 on t1.architect_id = t2.id where t2.nationality = 'A' or t2.nationality = 'Canada';",
+     "score": -0.161,
+     "passes_public": true,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select distinct t1.type from mill as t1 join architect as t2 on t1.architect_id = t2.id where t2.nationality = 'American' or t2.nationality = 'Canadian';",
+     "score": -0.2241,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-6ff42b00b3afd128",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select supplier_id from product_suppliers group by supplier_id having avg(total_amount_purchased) > 50000 or avg(total_amount_purchased) < 30000;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select supplier_id from product_suppliers group by supplier_id having avg (total_amount_purchased) > 50000 or avg (total_amount_purchased) < 30000;",
+     "score": -0.201,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select supplier_id from product_suppliers group by supplier_id having avg(total_amount_purchased) > 50000 or avg(total_amount_purchased) < 30000;",
+     "score": -0.2968,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-1b6e5a6dd2d6aa32",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select avg(t1.duration) from files as t1 join song as t2 on t1.f_id = t2.f_id where t1.formats = \"mp3\" and t2.resolution < 800;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select avg ( t1.duration ) from files as t1 join song as t2 on t1.f_id = t2.f_id where t1.formats = \"mp3\" and t2.resolution < 800;",
+     "score": -0.1467,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select avg(t1.duration) from files as t1 join song as t2 on t1.f_id = t2.f_id where t1.formats = \"mp3\" and t2.resolution < 800;",
+     "score": -0.1739,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-b21ef0b87ce0afd3",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t2.name, t1.elimination_move from elimination as t1 join wrestler as t2 on t1.wrestler_id = t2.wrestler_id;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t2.Name, t1.elimination_move from elimination as t1 join wrestler as t2 on t1.wrestler_id = t2.wrestler_id;",
+     "score": -0.2704,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select t2. name, t1.elimination_move from elimination as t1 join wrestler as t2 on t1.wrestler_id = t2.wrestler_id;",
+     "score": -0.2733,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-ab68d815813fb4b7",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t2.name from journal_committee as t1 join editor as t2 on t1.editor_id = t2.editor_id join journal as t3 on t1.journal_id = t3.journal_id where t3.sales > 3000;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t2.name from journal_committee as t1 join editor as t2 on t1.editor_id = t2.editor_id join journal as t3 on t1.journal_id = t3.journal_id if t3.sales > 3000;",
+     "score": -0.1552,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select t2.name from journal_committee as t1 join editor as t2 on t1.editor_id = t2.editor_id join journal as t3 on t1.journal_id = t3.journal_id where t3.sales > 3000;",
+     "score": -0.1788,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-2feff7a83ef167ff",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select count(distinct student_id) from student_course_enrolment;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select count (distinct student_id) from student_course_enrolment;",
+     "score": -0.4242,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select count ( distinct student_id ) from student_course_enrolment;",
+     "score": -0.555,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-a75b7764fcacce68",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select count(*), sex from student where age > (select avg(age) from student) group by sex;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select count(*), sex from student where age > ( select avg(age) from student ) group by sex;",
+     "score": -0.2437,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select count(*), gender from student where age > (select avg(age) from student) group by gender;",
+     "score": -0.3521,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-0e21eef6ed8ada4e",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t3.name, t2.name from employment as t1 join people as t2 on t1.people_id = t2.people_id join company as t3 on t1.company_id = t3.company_id;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t3.name from employment as t1 join people as t2 on t1.people_id = t2.people_id join company as t3 on t1.company_id = t3.company_id;",
+     "score": -0.1708,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select t3.name, t2.name from employment as t1 join employees as t2 on t1.people_id = t2.people_id join company as t3 on t1.company_id = t3.company_id;",
+     "score": -0.2015,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-de306200a6efff23",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select rating from restaurant where resname = \"Subway\";",
+     "score": -0.0082,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select rating from restaurant where resname = \"Subway\";",
+     "score": -0.1171,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select rating from restaurant where resname = 'Subway';",
+     "score": -0.67,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-ca9775c857b7431d",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select name from club order by name desc;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select name from cluborder by name desc;",
+     "score": -1.1908,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select title from club order by name desc;",
+     "score": -1.203,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-f76a31ffe49ff88d",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t3.individual_last_name from organizations as t1 join organization_contact_individuals as t2 on t1.organization_id = t2.organization_id join individuals as t3 on t2.individual_id = t3.individual_id where t1.uk_vat_number = (select max(uk_vat_number) from organizations) order by t2.date_contact_to asc limit 1;",
+     "score": -0.0001,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t3.individual_last_name from organizations as t1 join organization_contact_individuals as t2 on t1.organization_id = t2.organization_id join individuals as t3 on t2.individual_id = t3.individual_id where t1.uk_vat_number = ( select max(uk_vat_number) from organizations ) order by t2.date_contact_to asc limit 1;",
+     "score": -0.0438,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select t3.individual_last_name from organizations as t1 join organization_contact_individuals as t2 on t1.organization_id = t2.organization_id join individuals as t3 on t2.individual_id = t3.individual_id where t1.uk_vat_number = (select max(uk_vat_number) from organizations) order by t2.date_contact_to limit 1;",
+     "score": -0.072,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-61511bf35997c117",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select name from country where languages != \"German\";",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select name from country where languages != \"Deutsch\";",
+     "score": -0.7379,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select name from country where languages other than \"German\";",
+     "score": -0.8702,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-c1adc4cfbb04e562",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select type, count(*) from artwork group by type;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "",
+     "score": -0.7975,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select type, count ( * ) from artwork group by type;",
+     "score": -0.7998,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-f1a67e3024ea10f2",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select count(distinct program_id) from broadcast where time_of_day = 'Night';",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select count ( distinct program_id ) from broadcast where time_of_day = 'Night';",
+     "score": -0.4417,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -9.9219,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-ed6f64d1f362df5a",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select count( distinct payment_method ) from customers;",
+     "score": -1.1986,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "",
+     "score": -7.9647,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -12.477,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-fad437395e6b6486",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select name from church order by open_date desc;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "",
+     "score": -1.0839,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select name from church order by open_date desc;",
+     "score": -1.1202,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-30b61a74da23f747",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t1.title, t3.book_title from movie as t1 join culture_company as t2 on t1.movie_id = t2.movie_id join book_club as t3 on t3.book_club_id = t2.book_club_id where t2.incorporated_in = 'China';",
+     "score": -0.0002,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t1.title, t3.book_title from movie as t1 join culture_company as t2 on t1.movie_id = t2.movie_id join book_club as t3 on t3.book_club_id = t2.book_club_id where t2.company_name = 'China';",
+     "score": -0.0449,
+     "passes_public": true,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select t1.title, t3.book_title from movie as t1 join culture_company as t2 on t1.movie_id = t2.movie_id join book_club as t3 on t3.book_club_id = t2.book_club_id;",
+     "score": -0.121,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-889009eee36761d6",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select transaction_id from financial_transactions where transaction_amount > ( select avg(transaction_amount) from financial_transactions );",
+     "score": -0.1909,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select transaction_id from financial_transactions where transaction_amount > ( select avg ( transaction_amount ) from financial_transactions );",
+     "score": -0.2518,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select transaction_id from financial_transaction;",
+     "score": -1.5774,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-3625496ea0b7be64",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select distinct t2.source_system_code from customer_master_index as t1 join cmi_cross_references as t2 on t1.master_customer_id = t2.master_customer_id where t1.cmi_details = 'Gottlieb, becker and Wyman';",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select distinct t2.source_system_code from customer_master_index as t1 join cmi_cross_references as t2 on t1.master_customer_id = t2.master_customer_id where t1.cmi_details = 'Gottlieb, becker & Wyman';",
+     "score": -0.1098,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select distinct t2.source_system_code from customer_master_index as t1 join cmi_cross_references as t2 on t1.master_customer_id = t2.master_customer_id where t1.cmi_details = 'Gottlieb, becker and Wyman';",
+     "score": -0.1858,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-15c0ae475aa5b12c",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select customer_id, sum(amount_paid) from payments group by customer_id order by sum(amount_paid) desc limit 1;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select customer_id, sum ( amount_paid ) from payments group by customer_id order by sum ( amount_paid ) desc limit 1;",
+     "score": -0.3012,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -15.7432,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-085ce3159bf51a4d",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select max(t1.length_meters), t2.name from bridge as t1 join architect as t2 on t1.architect_id = t2.id;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select max ( length_meters ), t2.name from bridge as t1 join architect as t2 on t1.architect_id = t2.id;",
+     "score": -0.2034,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select max(t1.length_meters), t2.name from bridge as t1 join architect as t2 on t1.architect_id = t2.id;",
+     "score": -0.2842,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-5cca36d225fdead7",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select distinct customer_id from customer_orders where order_date > (select min(order_date) from customer_orders where order_status_code = \"Cancelled\");",
+     "score": -0.0003,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select distinct customer_id from customer_orders where order_date > ( select min ( order_date ) from customer_orders where order_status_code = \"Cancelled\" );",
+     "score": -0.0859,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select distinct customer_id from customer_orders where order_date > (select min(order_date) from customer_orders where order_status_code = \"Cancelled\");",
+     "score": -0.3355,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-2c892f2ef042cedd",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select count(*) from files where duration like \"4:%\";",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select count ( * ) from files where duration like \"4:%\";",
+     "score": -0.5354,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select count(*) from files where duration like \"4:%\";",
+     "score": -0.8139,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-de485b76b4616b8e",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select name from wrestler order by days_held desc;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select name from wrestler orders by days_held desc;",
+     "score": -1.0918,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select name from wrestlerorder by days_held desc;",
+     "score": -1.1612,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-4b4f8024a5980978",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select name from editor where age > 25;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select name from editor where age > 25;",
+     "score": -1.0185,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select name from editor where age > 25;",
+     "score": -1.0215,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-f1ea6b8f0e7f285d",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t1.student_id, t2.middle_name from student_course_enrolment as t1 join students as t2 on t1.student_id = t2.student_id group by t1.student_id having count(*) <= 2;",
+     "score": -0.0001,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t1.student_id, t2.middle_name from student_course_enrolment as t1 join students as t2 on t1.student_id = t2.student_id group by t1.student_id having count ( * ) <= 2;",
+     "score": -0.0921,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select t1.student_id, t2.middle_name from student_course_enrolment as t1 join students as t2 on t1.student_id = t2.student_id group by t1.student_id having count(*) <= 2;",
+     "score": -0.1642,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-e3956a7be9311093",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select avg(age), max(age), sex from student group by sex;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select avg(ages), max(age), sex from student group by sex;",
+     "score": -0.5241,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select avg(age), max(age), sex from student group by sex;",
+     "score": -0.6559,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-e1927c97d2899fdd",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select headquarters, count(*) from company group by headquarters;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select headquarters, count ( * ) from company group by headquarters;",
+     "score": -0.7484,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select headquarters, count(*) from company groups by headquarters;",
+     "score": -1.0885,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-5dad6a54f441726e",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select time from student join visits_restaurant on student.stuid = visits_restaurant.stuid where student.fname = \"Linda\" and student.lname = \"Smith\" and restaurant.resname = \"Subway\";",
+     "score": -0.0747,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 1,
+     "sql": "select time from visits_restaurant join restaurant on visits_restaurant.resid = restaurant.resid where student.fname = \"Linda\" and student.lname = \"Smith\" and restaurant.resname = \"Subway\";",
+     "score": -0.078,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select time from student join visits_restaurant on student.stuid = visits_restaurant.stuid where student.fname = \"Linda\" and student.lname = \"Smith\" and restaurant.resname = \"Subway\";",
+     "score": -0.1161,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-5cf3b447b4af02c2",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select country from competition except select country from competition where competition_type = 'Friendly';",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select county from competition except select country from competition where competition_type = 'Friendly';",
+     "score": -0.6295,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -9.0211,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-f763b72754a444d8",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t1.form_name from forms as t1 join party_forms as t2 on t1.form_id = t2.form_id group by t2.form_id order by count(*) desc limit 1;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t1.form_name from forms as t1 join party_forms as t2 on t1.form_id = t2.form_id group by t2.form_id order by count ( * ) desc limit 1;",
+     "score": -0.1041,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select t1.form_name from forms as t1 join party_forms as t2 on t1. form_id = t2.form_id group by t2.form_id order by count(*) desc limit 1;",
+     "score": -0.2219,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-ef4c177afd66ae16",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select count(*) from country where country_id not in ( select country_id from roller_coaster where length > 3000 );",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select count(*) from country where country_id not in (select country_id from roller_coaster where length > 3000);",
+     "score": -0.2037,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select count ( * ) from country where country_id not in ( select country_id from roller_coaster where length > 3000 );",
+     "score": -0.2335,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-2643a95fe295b32a",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select sum(num_of_audience) from festival_detail;",
+     "score": -0.0002,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select sum(num_of_audience) from festival_detail;",
+     "score": -0.5994,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select sum_of_audience from festival_detail;",
+     "score": -0.992,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-0a26d7c1c332029e",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select name from program where origin other than \"Beijing\";",
+     "score": -0.7322,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 1,
+     "sql": "select name from program where origin not \"Beijing\";",
+     "score": -0.7942,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -9.2415,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-e313605ab240e9e5",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select customer_name from customers except select t1.customer_name from customers as t1 join customer_addresses as t2 on t1.customer_id = t2.customer_id join addresses as t3 on t2.address_id = t3.address_id where t3.state_province_county = 'CA';",
+     "score": -0.1173,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 1,
+     "sql": "",
+     "score": -9.4399,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -14.0704,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-80d75a584db5c4e7",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select open_date, count(*) from church group by open_date;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select open_date, count* from church group by open_date;",
+     "score": -0.8083,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select open_date, count(*) from church group by open_year;",
+     "score": -0.8879,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-cf65a76c2ca339d6",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select distinct publisher from book_club;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select distinct publisher from book_club;",
+     "score": -1.3807,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select distinctpublisher from book_club;",
+     "score": -1.6239,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-d70a542e503e4a1e",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select invoice_date, order_id, order_details from invoices;",
+     "score": -0.3787,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 1,
+     "sql": "",
+     "score": -8.5693,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -14.0218,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-e53b4e10a90eb2c7",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select count(*) from rent_arrears;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select count ( * ) from rent_arrears;",
+     "score": -0.5692,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select count(*) from rent_arrears;",
+     "score": -0.9703,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-3288dc4cebb243fe",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select daily_hire_cost from products_for_hire where product_name like '%book%';",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select monthly_hire_cost from products_for_hire where product_name like '%book%';",
+     "score": -0.439,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -8.5074,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-c22e5499b1593f40",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t1.id, t1.name, t1.gender from architect as t1 join bridge as t2 on t1.id = t2.architect_id group by t1.id having count(*) = 2 union select t1.id, t1.name, t1.gender from architect as t1 join mill as t2 on t1.id = t2.architect_id group by t1.id having count(*) = 1;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t1.id, t1.name, t1.gender from architect as t1 join bridge as t2 on t1.id = t2.architect_id group by t1.id having count(*) = 2 union select t1.id, t1.name, t1.gender from architect as t1 join Mill as t2 on t1.id = t2.architect_id group by t1.id having count(*) = 1;",
+     "score": -0.068,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select t1.id, t1.name, t1.gender from architect as t1 join bridge as t2 on t1.id = t2.architect_id group by t1.id having count(*) = 2 union select t1.id, t1.name, t1.gender from architect as t1 join mill as t2 on t1.id = t2.architect_id group by t1.id having count(*) = 1;",
+     "score": -0.1299,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-3d91e3eb70e7a1ee",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select;",
+     "score": -5.9387,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 1,
+     "sql": "",
+     "score": -8.8415,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -13.6679,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-69f87ab68f157c15",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select count(*), formats from files group by formats;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select count ( * ), formats from files group by formats;",
+     "score": -0.6703,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select formats, count(*) from files group by formats;",
+     "score": -0.6761,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-0eb1fb5e47ed829f",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select name, location from wrestler;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "",
+     "score": -1.676,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -10.0291,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-7896499011c15fde",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select name from editor where editor_id not in (select editor_id from journal_committee);",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select name from editor where editor_id not in (Select editor_id from journal_committee);",
+     "score": -0.4058,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select name from editor where editor_id not in (delete editor_id from journal_committee);",
+     "score": -0.4136,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-88f375ef94d12f68",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select date_of_latest_logon from students where family_name = \"Jaskolski\" or family_name = \"Langosh\";",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select date_of_latest_logon from student where family_name = \"Jaskolski\" or family_name = \"Langosh\";",
+     "score": -0.3285,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select date_of_latest_logon from students where family_name = \"Jaskolski\" or family_name = \"Langosh\";",
+     "score": -0.3319,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-0407f698a3a86c0a",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select fname, lname from student where major != (select major from student group by major order by count(*) desc limit 1);",
+     "score": -0.0001,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select fname, lname from student where major != ( select major from student group by major order by count(*) desc limit 1 );",
+     "score": -0.1601,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select fname, lname from student where major != (select major from student group by major order by count ( * ) desc limit 1 );",
+     "score": -0.184,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-137394c19b2b5678",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select headquarters from company order by sales_in_billion desc limit 1;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select headquarters from company order by sales_in_billion desc limit 1 t1.headquarters;",
+     "score": -0.6963,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select headquarters from company order by sales_in_billion desc limit 1;",
+     "score": -0.7727,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-5d1ecaadd27fb6a2",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select resname, rating from restaurant order by rating desc limit 1;",
+     "score": -0.0085,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select resname, rating from restaurant order by rating desc limit 1;",
+     "score": -0.098,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select restaurant.resname, rating from restaurant order by rating desc limit 1;",
+     "score": -0.7259,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-89448784d1f33b1c",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select competition_type, country from competition;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "",
+     "score": -9.5182,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -15.1584,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-fac51d810a95c200",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select individual_first_name, individual_middle_name, individual_last_name from individuals order by individual_last_name;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select individual_first_name, individual_middle_name, individual_last_name from individuals order by personal_last_name;",
+     "score": -0.3527,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -8.7794,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-6f87c063a9e335f0",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select speed from roller_coaster order by length desc limit 1;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select Speed from roller_coaster order by length desc limit 1;",
+     "score": -0.8646,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select max(speed) from roller_coaster;",
+     "score": -1.1408,
+     "passes_public": true,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-b0b931cefe38be42",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select distinct t2.type from nomination as t1 join artwork as t2 on t1.artwork_id = t2.artwork_id join festival_detail as t3 on t1.festival_id = t3.festival_id where t3.year = 2007;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select distinct t2.type from nomination as t1 join artwork as t2 on t1.artwork_id = t2.Artwork_id join festival_detail as t3 on t1.festival_id = t3.festival_id where t3.year = 2007;",
+     "score": -0.187,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select distinct t2.type from nomination as t1 join artwork as t2 on t1.artwork_id = t2.artwork_id join festival_detail as t3 on t1.festival_id = t3.festival_id where t3.year= 2007;",
+     "score": -0.2048,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-0edb7ecbb4dd054b",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select name from program except select t1.name from program as t1 join broadcast as t2 on t1.program_id = t2.program_id where t2.time_of_day = \"morning\";",
+     "score": -0.1033,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 1,
+     "sql": "select name from program where program_id not in (select program_id from broadcast where time_of_day = 'Morning');",
+     "score": -0.3409,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -9.3667,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-7df47fb7fd5104dc",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select routes from delivery_routes order by route_name;",
+     "score": -0.6716,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 1,
+     "sql": "",
+     "score": -8.204,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -12.4021,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-e030d845801dc09b",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select open_date from church group by open_date having count(*) >= 2;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select open_date from church group by open_date having count ( * ) > = 2;",
+     "score": -0.3944,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select open_date from church group by open_date having count*(*) >= 2;",
+     "score": -0.5974,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-e968a702198d6058",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select year, book_title, publisher from book_club order by year desc;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select years, book_title, publisher from book_club order by year desc;",
+     "score": -0.7333,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select year, book_title, publisher from book_club order by years desc;",
+     "score": -0.8133,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-d44f9c5697538a6a",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select transaction_type, sum(transaction_amount) from financial_transactions group by transaction_type;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select transaction_type, sum ( transaction_amount ) from financial_transactions group by transaction_type;",
+     "score": -0.2571,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select transaction_type, sum(transaction_amount) from financial_transactions group by transaction_type;",
+     "score": -0.369,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-d5436c6173d57687",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select cmi_cross_ref_id from cmi_cross_references except select cmi_cross_ref_id from parking_fines;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select cmi_cross_ref_id fromcmi_cross_references except select cmi_cross_ref_id from parking_fines;",
+     "score": -0.256,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -9.0365,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-34c0d80638e5872e",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select product_id from products_booked group by product_id having count(*) = 3;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select product_id from products_booked group by product_id having count ( * ) = 3;",
+     "score": -0.2614,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select product_id from products_booked group by product_id having count(*) = 3;",
+     "score": -0.4948,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-76a4149a244deca0",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select distinct t1.name, t1.nationality from architect as t1 join mill as t2 on t1.id = t2.architect_id;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select distinct t1.name, t1.nationality from architect as t1 join Mill as t2 on t1.id = t2.architect_id;",
+     "score": -0.21,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select distinct t1.name, t1.nationality from architect as t1 joinmill as t2 on t1.id = t2.architect_id;",
+     "score": -0.2558,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-0f3276a7323abe16",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select product_type_code from products group by product_type_code having avg(product_price) > (select avg(product_price) from products);",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select product_type_code from products group by product_type_code having avg(product_price) > ( select avg(product_price) from products );",
+     "score": -0.1687,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select product_type_code from products group by product_type_code having avg(product_price) > (select avg(product_price) from products),;",
+     "score": -0.3367,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-20a72a6329ea98f5",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select avg(rating), avg(resolution) from song where languages = \"bangla\";",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select avg ( rating ), avg ( resolution ) from song where languages = \"bangla\";",
+     "score": -0.2398,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select avg(rating), avg(resolution) from song where languages = \"bangla\";",
+     "score": -0.3311,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-34aaf5028e00a1e4",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select reign from wrestler group by reign order by count(*) desc limit 1;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select reign from wrestler group by reign order by count ( * ) desc limit 1;",
+     "score": -0.4949,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select reign from wrestler group by reign order by count(*) desc limit 1;",
+     "score": -0.6603,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-e978a5f0f55e548c",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t2.name, t3.theme from journal_committee as t1 join editor as t2 on t1.editor_id = t2.editor_id join journal as t3 on t1.journal_id = t3.journal_id;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t2.title, t3.theme from journal_committee as t1 join editor as t2 on t1.editor_id = t2.editor_id join journal as t3 on t1.journal_id = t3.journal_id;",
+     "score": -0.1861,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select t2.name, t3.theme from journal_committee as t1 join editor as t2 on t1.editor_id = t2.editor_id join journal on t1.journal_id = t3.journal_id;",
+     "score": -0.1894,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-cdd57474e4812622",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select address_line_1 from course_authors_and_tutors;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select addresses_line_1 from course_authors_and_tutors;",
+     "score": -0.5741,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -9.5633,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-56804612f43fa49b",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select count(*) from dorm_amenity;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select count ( * ) from dorm_amenity;",
+     "score": -0.5955,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select count(*) from dorm_amenity;",
+     "score": -0.8182,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-34dc16c5398be753",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t3.name, count(*) from employment as t1 join people as t2 on t1.people_id = t2.people_id join company as t3 on t1.company_id = t3.company_id group by t3.name;",
+     "score": -0.0001,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t1.name, count(*) from company as t1 join employment as t2 on t1.company_id = t2.company_id group by t1.name;",
+     "score": -0.1392,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select t3.name, count(*) from employment as t1 join people as t2 on t1.people_id = t2.people_id join company as t3 on t1.company_id = t3.company_id;",
+     "score": -0.1548,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-c9d671c14d02f55b",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select resname from restaurant;",
+     "score": -0.009,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select resname from restaurant;",
+     "score": -0.2362,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select name from restaurant;",
+     "score": -2.0825,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-aae2724405be5c02",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select count(*) from club_rank where total < 10;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select count ( * ) from club_rank where total < 10;",
+     "score": -0.5456,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select count(*) from club_rank where overall < 10;",
+     "score": -0.6294,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-741ca93b599363fd",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select organization_name from organizations where organization_name like \"%party%\";",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select organization_name from organizations where organization_name like \"%party%\";",
+     "score": -0.7041,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select organization_name from organizations that like \"%party%\";",
+     "score": -0.7468,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-02f77affeeb4f92d",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select status from roller_coaster group by status having count(*) > 2;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select status from roller_coaster group by status having count ( * ) > 2;",
+     "score": -0.3561,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select status from roller_coaster group by status having count(*) > 2;",
+     "score": -0.6232,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-a2dca3d2d035fa59",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select num_of_audience from festival_detail where year = 2008 or year = 2010;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select min(num_of_audience) from festival_detail where year = 2008 or year = 2010;",
+     "score": -0.5356,
+     "passes_public": true,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select num_of_audience from festival_detail where year = 2008 or year = 2010;",
+     "score": -0.5607,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-4a37f9727ac82a31",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t1.name from channel as t1 join broadcast as t2 on t1.channel_id = t2.channel_id where t2.time_of_day = 'Morning' intersect select t1.name from channel as t1 join broadcast as t2 on t1.channel_id = t2.channel_id where t2.time_of_day = 'Night';",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t1.name from channel as t1 join broadcast as t2 on t1.channel_id = t2.channel_id where t2.time_of_day = \"Morning\" intersect select t1.name from channel as t1 join broadcast as t2 on t1.channel_id = t2.channel_id where t2.time_of_day = \"Night\";",
+     "score": -0.0892,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select t1.name from channel as t1 join broadcast as t2 on t1.channel_id = t2.channel_id where t2.time_of_day = 'Morning' intersect select t1.name from channel as t1 join broadcast as t2 on t1.channel_id = t2.channel_id where t2.time_of_day = 'Night';",
+     "score": -0.1528,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-531aa9ff080445d6",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t2.state_province_county, count(*) from customer_addresses as t1 join addresses as t2 on t1.address_id = t2.address_id group by t2.state_province_county;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t2.state_province_county, count ( * ) from customer_addresses as t1 join addresses as t2 on t1.address_id = t2.address_id group by t2.state_province_county;",
+     "score": -0.0923,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select t2.state_province_county, count(*) from customer_addresses as t1 join addresses as t2 on t1.address_id = t2.address_id group by t2.state_province_county;",
+     "score": -0.1553,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-f839d77d08df4dfa",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select name, open_date from church order by open_date desc limit 3;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select name, open_date from church order by open_date desc limit 3;",
+     "score": -0.5395,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select name, open_date from church order by open_date desc limit 3;",
+     "score": -0.6393,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-aee6e8c41e83cad0",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t2.company_name from movie as t1 join culture_company as t2 on t1.movie_id = t2.movie_id where t1.year = 1999;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t2.company_name from movie as t1 join culture_company as t2 on t1.movie_id = t2.movie_id where t1.year = 2000;",
+     "score": -0.1845,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select t2.company_name from movie as t1 join culture_company as t2 on t1.film_id = t2.movie_id where t1.year = 1999;",
+     "score": -0.2387,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-1d4d4619bfd66581",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select product_id, count(distinct order_id) from order_items group by product_id;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select product_id, count (distinct order_id) from order_items group by product_id;",
+     "score": -0.2798,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select product_id, count ( distinct order_id ) from order_items group by product_id;",
+     "score": -0.2817,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-36ce398902e7135d",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t1.council_tax_id from rent_arrears as t1 join cmi_cross_references as t2 on t1.cmi_cross_ref_id = t2.cmi_cross_ref_id join customer_master_index as t3 on t3.master_customer_id = t2.master_customer_id where t3.cmi_details != 'Schmidt, kertzmann and Lubowitz';",
+     "score": -0.0001,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t1.council_tax_id from rent_arrears as t1 join cmi_cross_references as t2 on t1.cmi_cross_ref_id = t2.cmi_cross_ref_id join customer_master_index as t3 on t3.master_customer_id = t2.master_customer_id where t3.cmi_details not = 'Schmidt, kertzmann and Lubowitz';",
+     "score": -0.0431,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select t1.council_tax_id from rent_arrears as t1 join cmi_cross_references as t2 on t1.cmi_cross_ref_id = t2.cmi_cross_ref_id join customer_master_index as t3 on t3.master_customer_id = t2.master_customer_id where t3.cmi_details not 'Schmidt, kertzmann and Lubowitz';",
+     "score": -0.0501,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-3938199b48c562f6",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t1.customer_id, t1.first_name, count(*) from customers as t1 join bookings as t2 on t1.customer_id = t2.customer_id;",
+     "score": -0.2523,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 1,
+     "sql": "select t1.customer_id, t1.first_name;",
+     "score": -0.8782,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -13.6927,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-14253c0fc3a4dc0d",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select distinct t1.name from mill as t1 join architect as t2 on t1.architect_id = t2.id join bridge as t3 on t3.architect_id = t2.id where t3.length_meters > 80;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select distinct t1.name from Mill as t1 join architect as t2 on t1.architect_id = t2.id join bridge as t3 on t3.architect_id = t2.id where t3.length_meters > 80;",
+     "score": -0.1489,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select distinct t1.name from mill as t1 join architect as t2 on t1.architect_id = t2.id where t2.length_meters > 80;",
+     "score": -0.191,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-c59e9d51a3799267",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t1.staff_name from staff as t1 join staff_department_assignments as t2 on t1.staff_id = t2.staff_id group by t2.staff_id having count (*) > 1;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t1.staff_name from staff as t1 join staff_department_assignments as t2 on t1.staff_id = t2.staff_id group by t2.staff_id having count(*) > 1;",
+     "score": -0.106,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select t1.staff_name from staff as t1 join staff_department_assignments as t2 on t1.staff_id = t2.staff_id group by t1.staff_id having count (*) > 1;",
+     "score": -0.1975,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-520d75479d567121",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select distinct artist_name from song where languages = \"English\" except select distinct artist_name from song where rating > 8;",
+     "score": -0.0605,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 1,
+     "sql": "select distinct artist_name from song where languages = \"ENG\" except select distinct artist_name from song where rating > 8;",
+     "score": -0.269,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select distinct artist_name from song where languages = \"English\" except select distinct artist_name from song where rating > 8;",
+     "score": -0.613,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-d112266c1828a7ca",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t2.name, t1.team from elimination as t1 join wrestler as t2 on t1.wrestler_id = t2.wrestler_id order by t2.days_held desc;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t2.name, t1.Team from elimination as t1 join wrestler as t2 on t1.wrestler_id = t2.wrestler_id order by t2.days_held desc;",
+     "score": -0.2321,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select t2.name, t1.team from elimination as t1 join wrestler as t2 on t1.wrestler_id = t2.wrestler_id order by t2.days_held desc order by t2.days_held;",
+     "score": -0.3029,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-82b67fd858c9d8d4",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select name from editor where age = 24 or age = 25;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select name from editor where age = 24 or age = 25;",
+     "score": -0.7917,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select name from editor where age = 24 or age = 25;",
+     "score": -0.813,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-fc40627f0b0bab17",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t1.course_name from courses as t1 join student_course_enrolment as t2 on t1.course_id = t2.course_id group by t1.course_name order by count(*) desc limit 1;",
+     "score": -0.0028,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t1.course_name from courses as t1 join student_course_enrolment as t2 on t1.course_id = t2.course_id group by t1.course_name order by count ( * ) desc limit 1;",
+     "score": -0.0293,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select t1.course_name from courses as t1 join student_course_enrolment as t2 on t1.course_id = t2.course_id group by t1.course_name order by count(*) desc limit 1;",
+     "score": -0.2153,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-d6427352ac250d9e",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t1.fname, t1.lname from student as t1 join lives_in as t2 on t1.stuid = t2.stuid where t2.dormid in (select t3.dormid from has_amenity as t3 join dorm_amenity as t4 on t3.amenid = t4.amenid where t4.amenity_name = 'TV Lounge');",
+     "score": -0.0004,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t1.fname, t1.lname from student as t1 join lives_in as t2 on t1.stuid = t2.stuid where t2.dormid in (select t3.dormid from has_amenity as t3 join dorm_amenity as t4 on t3.amenid = t4.amenid join dorm_amenity as t5 on t3.amenid = t5.amenid where t5.amenity_name = 'TV Lounge');",
+     "score": -0.0362,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select t1.fname, t1.lname from student as t1 join lives_in as t2 on t1.stuid = t2.stuid where t2.dormid in (select t3.dormid from has_amenity as t3 join dorm_amenity as t4 on t3.amenid = t4.amenid);",
+     "score": -0.0373,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-c8ff43a0c0154538",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t2.name from employment as t1 join people as t2 on t1.people_id = t2.people_id join company as t3 on t1.company_id = t3.company_id where t3.sales_in_billion > 200;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t2.name from employment as t1 join people as t2 on t1.people_id = t2.people_id start working as t3 on t1.company_id = t3.company_id where t3.sales_in_billion > 200;",
+     "score": -0.1848,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select t2.name from employment as t1 join people as t2 on t1.people_id = t2.people_id where t1.company_id in (select company_id from company where sales_in_billion > 200);",
+     "score": -0.1923,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-136348e30ccdd152",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select sum(spent) from student join visits_restaurant on student.stuid = visits_restaurant.stuid where student.fname = \"Linda\" and student.lname = \"Smith\";",
+     "score": -0.0004,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select sum(spent) from student join visits_restaurant on student.stuid = visits_restaurant.stuid where student.fname = \"Linda\" and student.lname = \"Smith\";",
+     "score": -0.0719,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select sum(spent) from student join visits_restaurant on student.stuid = visits_restaurant.stuid where student.lname = \"Linda\" and student.fname = \"Smith\";",
+     "score": -0.1301,
+     "passes_public": true,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-d22c3a920b525b66",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select name from player where points > (select avg(points) from player);",
+     "score": -0.0135,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select name from player where points > ( select avg ( points ) from player );",
+     "score": -0.0523,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select name from player where points > ( select avg(points) from player );",
+     "score": -0.3224,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-329b35a3d5144055",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select distinct form_type_code from forms;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "",
+     "score": -8.09,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -12.8504,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-e271aa282462bdf7",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t1.name, t1.area, t1.population from country as t1 join roller_coaster as t2 on t1.country_id = t2.country_id where t2.speed > 60 intersect select t1.name, t1.area, t1.population from country as t1 join roller_coaster as t2 on t1.country_id = t2.country_id where t2.speed < 55;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t1.name, t1.area, t1.population from country as t1 join roller_coaster as t2 on t1.country_id = t2.country_id where t2.speed > 55 intersect select t1.name, t1.area, t1.population from country as t1 join roller_coaster as t2 on t1.country_id = t2.country_id where t2.speed < 55;",
+     "score": -0.1019,
+     "passes_public": true,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select t1.name from country as t1 join roller_coaster as t2 on t1.country_id = t2.country_id where t2.speed > 60 intersect select t1.name, t1.area, t1.population from country as t1 join roller_coaster as t2 on t1.country_id = t2.country_id where t2.speed < 55;",
+     "score": -0.1217,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-3b364d78c765531e",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select type from artwork group by type order by count(*) desc limit 1;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select type from artwork group by type order by count ( * ) desc limit 1;",
+     "score": -0.4454,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -0.6081,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-af3b43994c850366",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select count(*) from program;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select count ( * ) from program;",
+     "score": -1.2292,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select count(*) from program;",
+     "score": -1.3393,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-d379eea4a2b59524",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select customer_email, customer_name from customers where payment_method = 'Visa';",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select customer_name, customer_email from customers where payment_method = 'Visa';",
+     "score": -0.2985,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select customer_email, customer_name from customers where payment_method = \"Visa\";",
+     "score": -0.3633,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-f279ebe82ac5bb54",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select min(age), max(age), avg(age) from people;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select min(age), max(age), avg(age) from people;",
+     "score": -0.4978,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select min(age), max(age), avg (age) from people;",
+     "score": -0.6069,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-1321fd5435f4cf5f",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select title, director from movie where year <= 2000 order by gross_worldwide desc limit 1;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select title, director from movie where year < = 2000 order by gross_worldwide desc limit 1;",
+     "score": -0.3517,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select title, director from movie where year <= 2000 order by gross_worldwide desc limit 1;",
+     "score": -0.5416,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-a0e12c20a24ba6f2",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t2.customer_first_name, t1.customer_id from accounts as t1 join customers as t2 on t1.customer_id = t2.customer_id group by t1.customer_id having count(*) >= 2;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t2.customer_first_name, t1.customer_id from accounts as t1 join customers as t2 on t1.customer_id = t2.customer_id group by t1.customer_id having count ( * ) > = 2;",
+     "score": -0.1402,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select t2.customer_first_name, t1.customer_id from accounts as t1 join customers as t2 on t1.customer_id = t2.customer_id group by t1.customer_id having count (*) >= 2;",
+     "score": -0.1923,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-afa9c2ecf222f328",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t2.cmi_cross_ref_id, t2.master_customer_id, count(*) from business_rates as t1 join cmi_cross_references as t2 on t1.cmi_cross_ref_id = t2.cmi_cross_ref_id group by t2.cmi_cross_ref_id;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t2.cross_ref_id, t2.master_customer_id, count(*) from business_rates as t1 join cmi_cross_references as t2 on t1.cmi_cross_ref_id = t2.cmi_cross_ref_id group by t2.cmi_cross_ref_id;",
+     "score": -0.1238,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -9.3536,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-c9574968cd2efd5c",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select product_name, product_description from products_for_hire where product_type_code = 'Cutlery' and daily_hire_cost < 20;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select product_name, product_description from products_for_hire where product_type_code = 'Cutlery' or daily_hire_cost < 20;",
+     "score": -0.3135,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -8.4766,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-024d54bb9d654160",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select name from mill where name like '%moulin%';",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select name from mill wherename like '%moulin%';",
+     "score": -0.7135,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select name from Mill where name like '%moulin%';",
+     "score": -0.7212,
+     "passes_public": true,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "validation-8f54c3bff6ab1797",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select distinct t3.product_name from customer_orders as t1 join order_items as t2 on t1.order_id = t2.order_id join products as t3 on t2.product_id = t3.product_id group by t3.product_id having count (distinct t1.customer_id) >= 2;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select distinct t3.product_name from customer_orders as t1 join order_items as t2 on t1.order_id = t2.order_id join products as t3 on t2.product_id = t3.product_id group by t3.product_id having count(distinct t1.customer_id) >= 2;",
+     "score": -0.0609,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -9.8869,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-162091e91ee345b7",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t1.artist_name from artist as t1 join song as t2 on t1.artist_name = t2.artist_name where t2.languages = \"Bangladesh\" group by t2.artist_name order by count(*) desc limit 3;",
+     "score": -0.0058,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 1,
+     "sql": "select t1.artist_name from artist as t1 join song as t2 on t1.artist_name = t2.artist_name where t2.languages = \"Bangla\" group by t2.artist_name order by count(*) desc limit 3;",
+     "score": -0.016,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select t1.artist_name from artist as t1 join song as t2 on t1.artist_name = t2.artist_name where t2.languages = \"Bangla\" group by t2.artist_name order by count(*) desc limit 3;",
+     "score": -0.1902,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-cb8c55ba2b7f46b9",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select elimination_move from elimination where team = \"Orton\";",
+     "score": -0.008,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 1,
+     "sql": "select elimination_move from elimination where team = \"Team Orton\";",
+     "score": -0.1146,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select elimination_move from elimination where team = \"Orton\";",
+     "score": -0.5878,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-70b637ea23cc769c",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select t1.name from editor as t1 join journal_committee as t2 on t1.editor_id = t2.editor_id group by t1.name having count(*) >= 2;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select t1.name from editor as t1 join journal_committee as t2 on t1.editor_id = t2.editor_id group by t1.name having count ( * ) > = 2;",
+     "score": -0.1256,
+     "passes_public": false,
+     "correct": false
+    },
+    {
+     "rank": 2,
+     "sql": "select t1.name from editor as t1 join journalist_committee as t2 on t1.editor_id = t2.editor_id group by t1.name having count(*) >= 2;",
+     "score": -0.2419,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-c519bc86fc0f6a9d",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select subject_name from subjects;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select Subject_name from subjects;",
+     "score": -1.7946,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "",
+     "score": -8.2329,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "validation-9eeaccd2f6fe2c6f",
+   "seconds": null,
+   "candidates": [
+    {
+     "rank": 0,
+     "sql": "select avg(t1.age), t3.dorm_name from student as t1 join lives_in as t2 on t1.stuid = t2.stuid join dorm as t3 on t3.dormid = t2.dormid group by t3.dorm_name;",
+     "score": -0.0,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 1,
+     "sql": "select avg ( t1.age ), t3.dorm_name from student as t1 join lives_in as t2 on t1.stuid = t2.stuid join dorm as t3 on t3.dormid = t2.dormid group by t3.dorm_name;",
+     "score": -0.1345,
+     "passes_public": true,
+     "correct": true
+    },
+    {
+     "rank": 2,
+     "sql": "select count(*), avg(age), t3.dorm_name from student as t1 join lives_in as t2 on t1.stuid = t2.stuid join dorm as t3 on t3.dormid = t2.dormid group by t3.dorm_name;",
+     "score": -0.1552,
+     "passes_public": false,
+     "correct": false
+    }
+   ]
+  }
+ ]
+}
